@@ -1,9 +1,18 @@
 plugins {
-    id 'java'
+    id 'application'
+    id 'org.jetbrains.kotlin.jvm' version '2.1.10'
 }
 
 group = 'camp.nextstep.edu'
 version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+kotlin {
+    jvmToolchain(21)
+}
 
 java {
     toolchain {
@@ -11,11 +20,13 @@ java {
     }
 }
 
-repositories {
-    mavenCentral()
+application {
+    mainClass = 'task.AppKt'
 }
 
 dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.1.10"
+
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testImplementation 'org.assertj:assertj-core:3.25.3'
 }
